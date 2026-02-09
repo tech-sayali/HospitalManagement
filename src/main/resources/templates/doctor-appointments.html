@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Doctor Appointments</title>
+
+    <style>
+        body.dashboard {
+            min-height: 100vh;
+            background: linear-gradient(to right, #eef2ff, #f8fafc);
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            padding: 30px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #1e293b;
+        }
+
+        .admin-table {
+            width: 95%;
+            margin: auto;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .admin-table th {
+            background: #2563eb;
+            color: white;
+            padding: 14px;
+            text-align: center;
+            font-size: 15px;
+        }
+
+        .admin-table td {
+            padding: 14px;
+            text-align: center;
+            font-size: 14px;
+            color: #334155;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .admin-table tr:hover {
+            background: #f1f5f9;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 8px 16px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            display: inline-block;
+            transition: 0.2s;
+        }
+
+        .btn.secondary {
+            background: #2563eb;
+            color: white;
+        }
+
+        .btn.secondary:hover {
+            background: #1d4ed8;
+            transform: scale(1.05);
+        }
+
+        /* Status badge */
+        .badge {
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .badge.success {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        /* Status text styling */
+        td:nth-child(4) {
+            font-weight: bold;
+            color: #0f172a;
+        }
+
+        .back-btn {
+    display: block;
+    width: fit-content;
+    margin: 30px auto;
+    padding: 10px 22px;
+    background: #2563eb;
+    color: white;
+    text-decoration: none;
+    border-radius: 25px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.back-btn:hover {
+    background: #1d4ed8;
+    transform: scale(1.05);
+}
+
+    </style>
+</head>
+
+<body class="dashboard">
+
+<h2>📋 My Appointments</h2>
+
+<table class="admin-table">
+    <tr>
+        <th>Patient</th>
+        <th>Date</th>
+        <th>Time</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+
+    <tr th:each="a : ${appointments}">
+        <td th:text="${a.patientName}"></td>
+        <td th:text="${a.appointmentDate}"></td>
+        <td th:text="${a.appointmentTime}"></td>
+        <td th:text="${a.status}"></td>
+
+        <td>
+            <a th:if="${a.prescriptionAdded == null or a.prescriptionAdded == false}"
+               th:href="@{/prescription/add/{email}/{id}(
+                    email=${a.patientEmail},
+                    id=${a.id})}"
+               class="btn secondary">
+                ➕ Add Prescription
+            </a>
+
+            <span th:if="${a.prescriptionAdded == true}" class="badge success">
+                ✅ Added
+            </span>
+        </td>
+    </tr>
+</table>
+
+<a href="/doctor/dashboard" class="back-btn">
+    ⬅ Back to Dashboard
+</a>
+
+
+</body>
+</html>

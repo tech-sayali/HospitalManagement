@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>My Patients</title>
+
+    <style>
+        body {
+            min-height: 100vh;
+            background: linear-gradient(to right, #eef2ff, #f8fafc);
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            padding: 30px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #1e293b;
+        }
+
+        .patient-table {
+            width: 80%;
+            margin: auto;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .patient-table th {
+            background: #2563eb;
+            color: white;
+            padding: 14px;
+            text-align: center;
+            font-size: 15px;
+        }
+
+        .patient-table td {
+            padding: 14px;
+            text-align: center;
+            font-size: 14px;
+            color: #334155;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .patient-table tr:hover {
+            background: #f1f5f9;
+        }
+
+        .back-btn {
+            display: block;
+            width: fit-content;
+            margin: 30px auto;
+            padding: 10px 22px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .back-btn:hover {
+            background: #1d4ed8;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>👥 My Patients</h2>
+
+<table class="patient-table">
+    <tr>
+        <th>Patient Name</th>
+        <th>Email</th>
+    </tr>
+
+    <tr th:each="p : ${patients}">
+        <td th:text="${p.patientName}"></td>
+        <td th:text="${p.patientEmail}"></td>
+    </tr>
+</table>
+
+<a href="/doctor/dashboard" class="back-btn">⬅ Back to Dashboard</a>
+
+</body>
+</html>

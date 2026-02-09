@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Appointment Confirmed</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <style>
+        .success-box {
+            max-width: 420px;
+            margin: 120px auto;
+            background: rgba(255,255,255,0.95);
+            padding: 40px;
+            border-radius: 18px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.15);
+            text-align: center;
+        }
+
+        .success-box h2 {
+            color: #16a34a;
+            margin-bottom: 15px;
+        }
+
+        .success-box p {
+            color: #374151;
+            font-size: 16px;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 26px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+
+<body class="dashboard">
+
+<div class="success-box">
+    <h2>✅ Appointment Booked Successfully</h2>
+    <p>Your appointment has been confirmed.<br>
+        Please check your appointments for details.</p>
+
+    <a href="/patient/appointments" class="btn">
+        📋 View My Appointments
+    </a>
+</div>
+
+</body>
+</html>

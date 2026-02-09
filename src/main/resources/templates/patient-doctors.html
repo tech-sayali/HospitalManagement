@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Select Doctor</title>
+    <link rel="stylesheet" href="/css/common.css">
+    <style>
+        .container {
+            text-align: center;
+            padding-top: 80px;
+        }
+
+        .cards {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .doctor-card {
+            background: #ffffff;
+            color: #333;
+            width: 260px;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            transition: transform 0.3s;
+        }
+
+        .doctor-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .doctor-card h3 {
+            margin-bottom: 5px;
+        }
+
+        .doctor-card p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 20px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            background: #1e40af;
+        }
+
+        .back {
+            margin-top: 40px;
+            display: inline-block;
+            color: #fff;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>👨‍⚕️ Select a Doctor</h1>
+
+    <div class="cards">
+        <div class="doctor-card" th:each="doctor : ${doctors}">
+            <h3 th:text="Dr.+${doctor.name}"></h3>
+            <p th:text="${doctor.email}"></p>
+
+            <a class="btn"
+               th:href="@{/patient/book/{id}(id=${doctor.id})}">
+                Book Appointment
+            </a>
+        </div>
+    </div>
+
+    <a href="/patient/dashboard" class="btn secondary">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

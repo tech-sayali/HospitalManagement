@@ -1,0 +1,11 @@
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(
+            rgba(0,0,0,0.6),
+            rgba(0,0,0,0.6)
+        ),
+        url("/images/bg.jpg") no-repeat center center fixed;
+    background-size: cover;
+    color: #fff;
+}

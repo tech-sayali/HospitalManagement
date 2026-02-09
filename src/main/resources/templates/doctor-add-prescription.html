@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Add Prescription</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <style>
+        .form-box {
+            max-width: 700px;
+            margin: auto;
+            background: rgba(255,255,255,0.96);
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        label {
+            font-weight: bold;
+            margin-top: 15px;
+            display: block;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid #cbd5f5;
+            margin-top: 6px;
+            font-size: 14px;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        .btn-submit {
+            margin-top: 25px;
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+        }
+    </style>
+</head>
+
+<body class="dashboard">
+
+<div class="form-box">
+
+    <h2>🩺 Add Prescription</h2>
+
+    <form action="/doctor/prescription/save" method="post">
+
+        <input type="hidden" name="appointmentId" th:value="${appointmentId}">
+
+
+        <!-- hidden fields -->
+        <input type="hidden" name="patientEmail" th:value="${patient.email}">
+        <input type="hidden" name="doctorName" th:value="${doctor.name}">
+
+        <label>Patient Name</label>
+        <input type="text" th:value="${patient.name}" readonly>
+
+        <label>Date</label>
+        <input type="date" name="date" required>
+
+        <label>Medicines</label>
+        <textarea name="medicines" rows="4"
+                  placeholder="Example: Paracetamol 500mg - 2 times/day"
+                  required></textarea>
+
+        <label>Doctor Notes</label>
+        <textarea name="notes" rows="3"
+                  placeholder="Additional instructions..."></textarea>
+
+        <label>Status</label>
+        <select name="status">
+            <option value="ACTIVE">ACTIVE</option>
+            <option value="COMPLETED">COMPLETED</option>
+        </select>
+
+        <button type="submit" class="btn btn-submit">
+            Save Prescription
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

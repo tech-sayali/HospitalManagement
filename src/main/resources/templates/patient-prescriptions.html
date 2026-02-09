@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>My Prescriptions</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <style>
+        .page-box {
+            max-width: 900px;
+            margin: auto;
+            background: rgba(255,255,255,0.95);
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .card {
+            background: #f8fafc;
+            border-radius: 14px;
+            padding: 20px;
+            margin-bottom: 18px;
+            border-left: 6px solid #2563eb;
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: scale(1.01);
+        }
+
+        .row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+
+        .label {
+            font-weight: bold;
+            color: #334155;
+        }
+
+        .value {
+            color: #475569;
+        }
+
+        .medicine-box {
+            background: #ffffff;
+            padding: 12px;
+            border-radius: 10px;
+            margin-top: 10px;
+            border: 1px dashed #cbd5f5;
+        }
+
+        .status {
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .ACTIVE {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .COMPLETED {
+            background: #e0e7ff;
+            color: #3730a3;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 20px;
+            color: #64748b;
+        }
+
+        .back-btn {
+            display: block;
+            margin: 25px auto 0;
+            width: fit-content;
+        }
+    </style>
+</head>
+
+<body class="dashboard">
+
+<div class="page-box">
+
+    <h2>💊 My Prescriptions</h2>
+
+    <!-- Prescription Card -->
+    <div th:each="p : ${prescriptions}" class="card">
+
+        <div class="row">
+            <div>
+                <span class="label">Doctor:</span>
+                <span class="value" th:text="${p.doctorName}"></span>
+            </div>
+
+            <div>
+                <span class="label">Date:</span>
+                <span class="value" th:text="${p.date}"></span>
+            </div>
+        </div>
+
+        <div class="medicine-box">
+            <span class="label">Medicines:</span>
+            <p th:utext="${#strings.replace(p.medicines, '\n', '<br/>')}"></p>
+        </div>
+
+        <div class="row" style="margin-top: 12px;">
+            <div>
+                <span class="label">Notes:</span>
+                <span class="value" th:text="${p.notes}"></span>
+            </div>
+
+            <div>
+                <span class="status"
+                      th:classappend="${p.status}">
+                     <span th:if="${p.status == 'ACTIVE'}">🟢 ACTIVE</span>
+                     <span th:if="${p.status == 'COMPLETED'}">✅ COMPLETED</span>
+                </span>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- No Prescriptions -->
+    <div th:if="${#lists.isEmpty(prescriptions)}" class="empty">
+    ❌ No prescriptions available
+    </div>
+
+    <a href="/patient/dashboard" class="btn back-btn">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

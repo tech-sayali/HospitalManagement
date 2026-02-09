@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>My Appointments</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <style>
+        .page-box {
+            max-width: 900px;
+            margin: auto;
+            background: rgba(255,255,255,0.9);
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #2563eb;
+            color: white;
+            padding: 14px;
+            text-align: left;
+        }
+
+        td {
+            padding: 14px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        tr:hover {
+            background: #f1f5f9;
+        }
+
+        .status {
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            text-align: center;
+            display: inline-block;
+        }
+
+        .BOOKED {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 20px;
+            color: #64748b;
+        }
+
+        .back-btn {
+            display: block;
+            margin: 30px auto 0;
+            width: fit-content;
+        }
+    </style>
+</head>
+
+<body class="dashboard">
+
+<div class="page-box">
+
+    <h2>📋 My Appointments</h2>
+
+    <table th:if="${appointments.size() > 0}">
+        <tr>
+            <th>Doctor</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Status</th>
+        </tr>
+
+        <tr th:each="a : ${appointments}">
+            <td th:text="${a.doctorName}"></td>
+            <td th:text="${a.appointmentDate}"></td>
+            <td th:text="${a.appointmentTime}"></td>
+            <td>
+                <span class="status"
+                      th:text="${a.status}"
+                      th:classappend="${a.status}">
+                </span>
+            </td>
+        </tr>
+    </table>
+
+    <div th:if="${appointments.size() == 0}" class="empty">
+        ❌ No appointments booked yet
+    </div>
+
+    <a href="/patient/dashboard" class="btn back-btn">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

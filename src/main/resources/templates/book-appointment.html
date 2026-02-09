@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Book Appointment</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <style>
+        .booking-container {
+            max-width: 420px;
+            margin: 80px auto;
+            background: rgba(255,255,255,0.95);
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.15);
+            text-align: center;
+        }
+
+        .booking-container h2 {
+            margin-bottom: 20px;
+            color: #1f2937;
+        }
+
+        .doctor-info {
+            background: #eff6ff;
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-weight: 600;
+            color: #1d4ed8;
+        }
+
+        label {
+            display: block;
+            text-align: left;
+            margin: 12px 0 5px;
+            font-weight: 600;
+            color: #374151;
+        }
+
+        input[type="date"],
+        input[type="time"] {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #cbd5f5;
+            font-size: 15px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 2px rgba(37,99,235,0.2);
+        }
+
+        .btn {
+            margin-top: 25px;
+            width: 100%;
+            padding: 14px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            background: linear-gradient(135deg, #16a34a, #15803d);
+            color: white;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            color: #2563eb;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body class="dashboard">
+
+<div class="booking-container">
+
+    <h2>📅 Book Appointment</h2>
+
+    <div class="doctor-info">
+        👨‍⚕️ Dr. <span th:text="${doctor.name}"></span>
+    </div>
+
+    <form action="/patient/book" method="post">
+
+        <input type="hidden" name="doctorId" th:value="${doctor.id}">
+
+
+        <input type="hidden" name="doctorName"
+               th:value="${doctor.name}">
+
+        <label>Select Date</label>
+        <input type="date" name="date" required>
+
+        <label>Select Time</label>
+        <input type="time" name="time" required>
+
+        <button type="submit" class="btn">
+            ✅ Confirm Appointment
+        </button>
+
+    </form>
+
+    <a href="/patient/dashboard" class="back-link">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>
